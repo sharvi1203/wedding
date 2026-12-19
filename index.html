@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283f36">
+  <title>Wedding Invitation</title>
+  <meta name="description" content="A wedding invitation from the Sethi and Palta families.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="wedding.js" defer></script>
+  <script src="invitation.js" defer></script>
+</head>
+<body>
+  <svg class="artwork-filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="monogram-ink" color-interpolation-filters="sRGB">
+        <!-- Keep the original ink and make the nearly white backing transparent. -->
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          -1.7008 -5.7216 -0.5776 0 7.52" result="ink-alpha"/>
+        <feComposite in="SourceGraphic" in2="ink-alpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <dialog class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="floral-border" aria-hidden="true">
+      <span class="flower-side flower-side-left"></span>
+      <span class="flower-side flower-side-right"></span>
+      <span class="flower-corner flower-corner-top-left"></span>
+      <span class="flower-corner flower-corner-top-right"></span>
+      <span class="flower-corner flower-corner-bottom-left"></span>
+      <span class="flower-corner flower-corner-bottom-right"></span>
+    </div>
+    <div class="intro-content">
+      <h2 class="visually-hidden" id="intro-title" data-names>Sharvi &amp; Piyush</h2>
+      <button class="invitation-open" id="open-invitation" type="button" aria-label="Open the invitation">
+        <img class="intro-art" src="assets/intro-invitation-transparent.png" width="1323" height="1189" alt="" fetchpriority="high">
+        <span class="intro-open-label">Tap to open</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="petals" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <main>
+    <section class="hero" id="wedding-cover" aria-labelledby="couple">
+      <img class="hero-film" id="wedding-animation" src="assets/lake-palace-cover.jpg" alt="" fetchpriority="high">
+      <video class="hero-film" id="cover-video" muted playsinline loop preload="metadata" aria-hidden="true" hidden></video>
+      <div class="hero-frame">
+        <span class="hero-monogram sp-monogram" aria-hidden="true"><img src="assets/sp-monogram.png" alt=""></span>
+        <h1 class="stacked-names" id="couple" tabindex="-1">
+          <span class="hero-name" data-first>Sharvi</span>
+          <i class="hero-name-divider">&amp;</i>
+          <span class="hero-name" data-second>Piyush</span>
+        </h1>
+      </div>
+      <a class="hero-link" href="#blessings">Scroll down <span class="hero-scroll-chevron" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="section blessings" id="blessings" aria-labelledby="blessings-title">
+      <div class="details-scene">
+        <video class="details-film details-film-fill" id="details-video-fill" src="assets/invitation-details.mp4"
+          poster="assets/invitation-details-poster.jpg" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
+        <video class="details-film" id="details-video" src="assets/invitation-details.mp4"
+          poster="assets/invitation-details-poster.jpg" muted playsinline loop preload="metadata" aria-hidden="true" hidden></video>
+        <div class="details-copy">
+          <h2 class="visually-hidden" id="blessings-title">Wedding invitation</h2>
+          <header class="details-prayers">
+            <p class="invocation" lang="sa-Deva" data-invocation>॥ श्री गणेशाय नमः ॥</p>
+          </header>
+          <p class="details-family details-grandparents">
+            <span data-blessing>With the blessings of Grandparents</span>
+            <strong class="grandparent-names">
+              <span class="details-keep" data-grandmother>Smt. Darshana Rani</span>
+              <span class="details-keep">&amp; <span data-grandfather>Late Dr. H.L. Sethi</span></span>
+            </strong>
+          </p>
+          <span class="ornament" aria-hidden="true">✦</span>
+          <p class="details-family details-invitation">
+            <strong data-bride-parents>Mrs. Sonia &amp; Mr. Rajnish Sethi</strong>
+            <span data-invitation>requests the pleasure of your company on the auspicious occasion of the wedding ceremony of their loving daughter</span>
+          </p>
+          <p class="couple-signature stacked-names"><span data-first>Sharvi</span> <span class="details-with">with</span> <span data-second>Piyush</span></p>
+          <p class="details-family details-groom">(S/o <span data-groom-parents>Mrs. Deepti &amp; Mr. Manmohan Palta</span>)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="save-the-date" aria-labelledby="reveal-title">
+      <div class="narrow">
+        <h2 id="reveal-title">Save the date</h2>
+        <p id="date-fallback"><time data-wedding-date datetime="2027-01-27">27 January 2027</time></p>
+        <button class="date-heart-button" id="reveal-date" type="button" aria-controls="date-calendar" aria-expanded="false" hidden>
+          <svg class="date-heart" viewBox="0 0 248 218" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="reveal-heart-outline" d="M124 199C111 188 22 127 22 72c0-29 21-50 48-50 23 0 42 13 54 35 12-22 31-35 54-35 27 0 48 21 48 50 0 55-89 116-102 127Z"/>
+              <radialGradient id="reveal-heart-rose" cx=".32" cy=".12" r=".91">
+                <stop stop-color="#ba7d84"/>
+                <stop offset=".54" stop-color="#995461"/>
+                <stop offset="1" stop-color="#743b4b"/>
+              </radialGradient>
+              <linearGradient id="reveal-heart-gold" x2=".83" y2="1">
+                <stop stop-color="#ffe8be"/>
+                <stop offset=".5" stop-color="#d5a976"/>
+                <stop offset="1" stop-color="#f3d2a0"/>
+              </linearGradient>
+            </defs>
+            <use href="#reveal-heart-outline" xlink:href="#reveal-heart-outline" fill="url(#reveal-heart-rose)" stroke="url(#reveal-heart-gold)" stroke-width="2.4"/>
+            <use href="#reveal-heart-outline" xlink:href="#reveal-heart-outline" transform="translate(8.68 7.35) scale(.93)" fill="none" stroke="#ffebc9" stroke-opacity=".58"/>
+            <path d="M124 144c-16-10-32-16-45-30m45 30c16-10 32-16 45-30m-71 15c-11 0-18-5-22-11 9-1 16 3 22 11Zm5 3c-7-8-9-15-7-22 7 5 10 13 7 22Zm47-3c11 0 18-5 22-11-9-1-16 3-22 11Zm-5 3c7-8 9-15 7-22-7 5-10 13-7 22Z" fill="none" stroke="#f5d7ad" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M124 91q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10Z" fill="#fbe1b8"/>
+          </svg>
+          <span>Tap the heart to reveal</span>
+        </button>
+        <div class="date-calendar-frame">
+          <div class="date-calendar" id="date-calendar" hidden>
+            <p class="date-calendar-month" id="calendar-month" aria-hidden="true"></p>
+            <div class="date-calendar-week" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="date-calendar-days" id="calendar-days" aria-hidden="true"></div>
+            <time class="date-calendar-full" id="calendar-wedding-date" data-wedding-date tabindex="-1"></time>
+            <p class="date-calendar-city" data-city>Ludhiana</p>
+            <a class="text-button date-calendar-download" id="calendar-wedding-download" download="wedding-day.ics">Add to calendar <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section celebrations" id="celebrations" aria-label="Wedding details">
+      <img class="event-art" src="assets/wedding-watermark.jpg" alt="" loading="lazy" decoding="async">
+      <img class="event-art event-art-wide" src="assets/wedding-watermark.jpg" alt="" loading="lazy" decoding="async">
+      <div class="event-schedule">
+        <time class="event-date" datetime="2027-01-27"><span class="event-day">27</span> <span class="event-month">January 2027</span></time>
+        <p class="event-time">8:00 PM</p>
+      </div>
+      <div class="event-details">
+        <p class="event-venue">Ambrosia Paradise</p>
+        <p class="event-address">SH-11 Malerkotla Road, Ludhiana</p>
+        <div class="event-actions">
+          <a class="text-button calendar-link" download hidden><span>Save to Calendar</span><span aria-hidden="true">↗</span></a>
+          <a class="text-button directions-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ambrosia+Paradise%2C+SH-11+Malerkotla+Road%2C+Ludhiana" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><span class="event-map-pin" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section countdown" id="countdown" aria-labelledby="countdown-title">
+      <div class="countdown-frame">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <h2 id="countdown-title"><span>Countdown to</span> <span>our special day</span></h2>
+        <p class="countdown-caption"><span class="countdown-caption-line">Pal Pal Pal Pal Har Pal</span> <span class="countdown-caption-line">Kese Katega Pal Har Pal</span></p>
+        <p class="countdown-date"><time data-wedding-date datetime="2027-01-27">27 January 2027</time></p>
+        <dl class="countdown-clock" id="countdown-clock" hidden>
+          <div><dt>Days</dt><dd id="days">00</dd></div>
+          <div><dt>Hours</dt><dd id="hours">00</dd></div>
+          <div><dt>Minutes</dt><dd id="minutes">00</dd></div>
+          <div><dt>Seconds</dt><dd id="seconds">00</dd></div>
+        </dl>
+        <p id="countdown-complete" hidden>The wedding day is here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="closing" id="closing" aria-labelledby="closing-title">
+    <img class="closing-portrait" src="assets/closing-portrait.jpg" width="1122" height="1402"
+      alt="Illustration of Sharvi and Piyush greeting guests beneath a floral canopy" loading="lazy" decoding="async">
+    <div class="closing-frame">
+      <span class="ornament" aria-hidden="true">✦</span>
+      <h2 id="closing-title">We look forward to welcoming you</h2>
+      <p class="closing-note" data-closing-note>The Sethi Family cordially invites you to join us in celebrating the wedding of Sharvi and Piyush. We would be honoured by your presence and blessings on this special occasion. Our celebrations would be incomplete without you.</p>
+      <p class="closing-signoff">
+        <span data-sign-off>With love,</span>
+        <strong data-sign-off-family>Sethi Family</strong>
+      </p>
+      <h3 class="closing-rsvp"><span>RSVP</span> <span>Nanke &amp; Dadke</span></h3>
+    </div>
+  </footer>
+
+  <button class="music-control" id="music-control" type="button" aria-label="Starting music" hidden>
+    <span class="music-control-icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20" focusable="false" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 13.5V5.8l8-2v7.7M8 8l8-2"/>
+        <ellipse cx="5.6" cy="13.8" rx="2.4" ry="1.7" transform="rotate(-18 5.6 13.8)"/>
+        <ellipse cx="13.6" cy="11.8" rx="2.4" ry="1.7" transform="rotate(-18 13.6 11.8)"/>
+      </svg>
+    </span>
+    <span id="music-label">Starting music…</span>
+  </button>
+  <audio id="wedding-music" preload="none" loop></audio>
+</body>
+</html>
